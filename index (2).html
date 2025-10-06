@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" />
+    
+     <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Order</title>
+    <style>
+body {
+  background-color: #f1f2e7;
+}
+
+h1, p {
+  font-weight: 600;
+  font-family: Verdana, Tahoma, sans-serif;
+}
+
+/* 🔹 Card shadow & rounding */
+.card {
+  border-radius: 1px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* 🔹 Output box styling */
+#output {
+  font-family: "Courier New", monospace;
+  white-space: pre-line; 
+  border-left: 4px solid #198754;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+/* 🔹 Checkbox and labels */
+.form-check-input {
+  margin-right: 10px;
+  transform: scale(1.2);
+}
+
+label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 🔹 Navbar styling */
+.navbar {
+  border-bottom: 3px solid #ffc107; 
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #fff3cd !important;
+  transform: scale(1.05);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.navbar-toggler {
+  border-color: #fff;
+}
+
+
+.text-center.bg-danger {
+  background: linear-gradient(90deg, #dc3545, #ff6b6b);
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+}
+
+
+input[type="text"] {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border: 2px solid #dc3545;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #ffc107;
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.4);
+}
+
+button.btn-danger {
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button.btn-danger:hover {
+  transform: scale(1.05);
+  background-color: #bb2d3b;
+}
+
+
+#title {
+  margin-top: 40px;
+  font-size: 1.8rem;
+  color: #dc3545;
+}
+
+#description {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+a.btn-warning {
+    background-color: #ffc107; 
+    color: #000;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+a.btn-warning:hover {
+    background-color: #e0ac00; 
+    transform: scale(1.05);
+    color: #fff;
+}
+
+
+.center-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+</style>
+
+</style>
+</head>
+<body class="container mt-4">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-light" href="index.html">🍽️ Silong</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active text-light" href="index.html">🏠 Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light" href="index (2).html">🛒 Order</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light" href="index (3).html">📞 Contacts</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <div class="text-center bg-danger text-white p-3 rounded mb-4">
+     <h1>Order Here</h1>
+  </div>
+  <center>
+    <input class="form-check-input" type="checkbox" id="check1" name="option1" value="something">
+    <label class="form-check-label" for="check1">Nilagang Bulalo</label><br>
+    <input class="form-check-input" type="checkbox" id="check2" name="option2" value="something">
+    <label class="form-check-label" for="check2">Chicken Adobo</label><br>
+    <input class="form-check-input" type="checkbox" id="check3" name ="option3" value="something">
+    <label class="form-check-label" for="check3">Pork Sisig</label><br>
+    <input class="form-check-input" type="checkbox" id="check4" name="option4" value="something">
+    <label class="form-check-label" for="check4">Lumpiang Shanghai</label><br>
+    <input class="form-check-input" type="checkbox" id="check5" name="option5" value="something">
+    <label class="form-check-label" for="check5">Iced Tea</label><br>
+    </center>
+     <h1 id="title">Input Your Information</h1>
+    <p id="description">Enter your information below:</p>
+    <p id="name">Name</p>
+    <input type="text" id="input1" placeholder="Type here..." required>
+    <p id="address">Address</p>
+    <input type="text" id="input2" placeholder="Type here..." required>
+    <p id="phone_number">Phone Number</p>
+    <input type="text" id="input3" placeholder="Type here..." required>
+    <br>
+    <button class="btn btn-danger m-2" py-click="submit_order">Complete Order</button> 
+    <center><a class="btn btn-warning m-2" href="index.html">Back to Menu</a></center>
+    <br><br>
+    <center><a class="btn btn-warning m-2" href="index (3).html">Check contacts</a></center>
+    <div id="output" class="bg-light text-dark p-3 rounded" style="white-space: pre-line;"></div>     
+<py-config>
+[[fetch]] 
+files = ["main (2).py"]
+</py-config>        
+<script type="py" src="main (2).py"></script>    
+</body>
+</html>
